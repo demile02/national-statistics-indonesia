@@ -1,0 +1,6 @@
+[
+  { "name": "1-overview.jpg", "query": "?view=overview" },
+  { "name": "2-economy.jpg", "query": "?view=economy" },
+  { "name": "3-provinces.jpg", "query": "?view=provinces" },
+  { "name": "4-phone.jpg", "query": "?view=overview", "viewport": "390x844" }
+]

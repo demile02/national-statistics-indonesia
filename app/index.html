@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indonesia in Numbers: National Statistics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">ID</div>
+    <div>
+      <div class="brand-name">Indonesia in Numbers</div>
+      <div class="brand-sub">National statistics, one country at a glance</div>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#overview" data-view="overview">Overview</a>
+    <a href="#population" data-view="population">Population</a>
+    <a href="#economy" data-view="economy">Economy</a>
+    <a href="#society" data-view="society">Society</a>
+    <a href="#provinces" data-view="provinces">Provinces</a>
+  </nav>
+</header>
+
+<main>
+  <section class="view" id="view-overview">
+    <h1>Indonesia at a glance</h1>
+    <p class="lede">The world's fourth most populous country: 38 provinces across
+      17,508 islands, counted and measured by Statistics Indonesia (BPS). Start with
+      the headline figures, then dig into population, the economy and society.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Population, 1971 to 2024</h2>
+        <span class="src">Source: BPS censuses and mid-2024 estimate, millions</span>
+      </div>
+      <canvas id="chart-pop" height="240"></canvas>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h2>Where to go next</h2></div>
+        <ul class="links">
+          <li><a href="#population">Population: how 283 million people are spread</a></li>
+          <li><a href="#economy">Economy: growth through the pandemic and back</a></li>
+          <li><a href="#society">Society: poverty falling, development rising</a></li>
+          <li><a href="#provinces">Provinces: the sixteen largest, searchable</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Did you know</h2></div>
+        <p>Java holds about 56% of the population on under 7% of the land. West Java
+          alone, at 48.27 million in the 2020 census, would rank among the 30 most
+          populous countries in the world.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-population" hidden>
+    <h1>Population</h1>
+    <p class="lede">Indonesia counted 270.20 million people in the 2020 census and an
+      estimated 283.49 million by mid-2024. Growth has slowed to about 1.1% a year.</p>
+    <div class="card">
+      <div class="card-head">
+        <h2>Population by census year</h2>
+        <span class="src">Millions of people</span>
+      </div>
+      <canvas id="chart-pop2" height="240"></canvas>
+    </div>
+    <div class="grid2">
+      <div class="card stat-note"><h2>270.20 M</h2><p>Counted in the 2020 census, up from 237.64 M in 2010.</p></div>
+      <div class="card stat-note"><h2>56%</h2><p>Live on Java, the most populous island on Earth.</p></div>
+      <div class="card stat-note"><h2>30.7 yrs</h2><p>Median age in 2024: a young country, ageing steadily.</p></div>
+      <div class="card stat-note"><h2>58%</h2><p>Live in urban areas, up from 50% a decade earlier.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-economy" hidden>
+    <h1>Economy</h1>
+    <p class="lede">Growth held near 5% for a decade, broke in 2020, and has run at
+      about 5% again since 2022. Pick a window to inspect the series.</p>
+    <div class="card">
+      <div class="card-head">
+        <h2>Real GDP growth, year on year</h2>
+        <div class="seg" role="group" aria-label="Year window">
+          <button id="win-all" class="seg-btn active" type="button">2015-2024</button>
+          <button id="win-recent" class="seg-btn" type="button">2020-2024</button>
+        </div>
+      </div>
+      <canvas id="chart-gdp" height="240"></canvas>
+      <p class="src">Source: BPS national accounts, percent per year</p>
+    </div>
+    <div class="grid2">
+      <div class="card stat-note"><h2>-2.07%</h2><p>2020: the only contraction in the series, the pandemic year.</p></div>
+      <div class="card stat-note"><h2>5.31%</h2><p>2022 rebound, the fastest growth since 2013.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-society" hidden>
+    <h1>Society</h1>
+    <p class="lede">Poverty fell below 10% before the pandemic, rose above it, and has
+      since dropped to its lowest level in the series. Human development keeps climbing.</p>
+    <div class="card">
+      <div class="card-head">
+        <h2>Poverty rate, March series</h2>
+        <span class="src">Percent of population, BPS</span>
+      </div>
+      <canvas id="chart-poverty" height="220"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2>Human Development Index</h2>
+        <span class="src">BPS, 0 to 100 scale</span>
+      </div>
+      <canvas id="chart-hdi" height="220"></canvas>
+    </div>
+  </section>
+
+  <section class="view" id="view-provinces" hidden>
+    <h1>Provinces</h1>
+    <p class="lede">The sixteen largest provinces by 2020 census population. Search by
+      name or capital, or sort the table.</p>
+    <div class="card">
+      <div class="tools">
+        <input id="prov-search" type="search" placeholder="Search province or capital" aria-label="Search provinces">
+        <label>Sort
+          <select id="prov-sort">
+            <option value="pop-desc">Population, largest first</option>
+            <option value="pop-asc">Population, smallest first</option>
+            <option value="name">Name, A to Z</option>
+          </select>
+        </label>
+      </div>
+      <table>
+        <thead><tr><th>Province</th><th>Capital</th><th>Population (M)</th><th>Share of Indonesia</th></tr></thead>
+        <tbody id="prov-body"></tbody>
+      </table>
+      <p class="src" id="prov-count"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Figures: Statistics Indonesia (BPS) published series, as labelled on each chart.
+    This is an independent showcase site, not a BPS publication. Built as a static
+    site: it runs fully offline from its own files.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
